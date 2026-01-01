@@ -1,0 +1,434 @@
+@import url("https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap");
+
+*{
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  list-style: none;
+  scroll-behavior: smooth;
+}
+
+:root{
+  --bg-color: #e3edf7; 
+  --gradient-white-bg:linear-gradient(0deg, #fff 0% #edf4fa 51% #e5eef7 100%);
+  --gradient-color-bg:linear-gradient(180deg,rgba(247,1,120,1)0%,
+                             rgba(160,8,156,1)51%,
+                             rgba(99,13,178,1)100%); 
+  --main-color:#e6006d;  
+  --font-color:#90979f;
+  --hover-box-shadow:rgba(0,0,0,0.19)0px 10px 20px
+              rgba(0,0,0,0.23)0px 6px 6px;
+  --gradient-white-bg:linear-gradient(98deg,#e5eef7 0%,#fff 100%); 
+}
+
+a{
+  text-decoration: none; 
+  color: #000;
+}
+
+body{
+  font-family: 'Ubuntu', sans-serif;
+  background: var(--bg-color);
+  overflow-x: hidden;
+  padding-top: 90px; 
+}
+
+header{
+  padding: 15px 8%;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background: var(--gradient-white-bg);
+  z-index: 100;
+  transition: 3s;
+}
+
+header .logo{
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+
+span{
+  background: var(--gradient-color-bg);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+ul.navlist{
+  display: flex;
+  list-style: none;
+  margin-left: auto;     /* duwt menu naar rechts */
+  margin-right: 200px;
+}
+
+
+.navlist li{
+  margin: 0 1rem;
+}
+
+.navlist li a{
+  display: inline-flex;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.navlist li a:hover,.navlist li a.active{
+  background: var(--gradient-color-bg);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.right-header{
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  grid-gap: .8rem;
+}
+
+.btn{
+  background: var(--gradient-color-bg);
+  color: #fff;
+  padding: 8px 10px;
+  border-radius: 5px;
+  font-weight: 500;
+  transition: all .3s ease;
+}
+
+.btn-box{
+  display: flex;
+  gap: 15px; /* 👈 afstand tussen de knoppen */
+  box-shadow: var(--hover-box-shadow);
+  width: 320px;
+  margin-top: 2rem;
+  margin-bottom: 6rem;
+}
+
+.menu-icon{
+  position: relative;
+  display: block;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  /* background: blue; */
+}
+
+.menu-icon .bar,
+.menu-icon::after,
+.menu-icon::before{
+  content: "";
+  display: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 3px;
+  background: #000;
+  margin: 6px 0;
+  transition: .4s;
+}
+
+.menu-icon.active::before{
+  transform: rotate(-45deg) translate(-6px, 6px);
+}
+
+.menu-icon.active:after{
+  transform: rotate(45deg)translate(-8px, -8px);
+}
+
+.menu-icon.active .bar{
+  opacity: 0;
+}
+
+/* ============= home section css code ================ */
+section{
+  padding: 90px 8%;
+}
+
+.home{
+  min-height: 100vh;
+  height: 100%;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 4em;
+  background: var(--gradient-white-bg2);
+}
+
+.hero-info{
+  margin-top: 3rem;
+}
+
+.hero-info h3{
+  color: var(--font-color);
+  font-weight: 300;
+  text-transform: uppercase;
+  font-size: 1.1rem;
+}
+
+.hero-info h1{
+  font-size: 3.8rem;
+}
+
+.text-animate{
+  width: 22.8rem;
+  position: relative;
+}
+
+.text-animate h2{
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: transparent;
+  -webkit-text-stroke: 0.1vw #770753;
+  background: var(--gradient-color-bg);
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-position: 0 0;;
+  transform: .6s;
+  letter-spacing: 2px;
+  animation: moveText 3s linear infinite;
+  animation-delay: 2s;
+}
+
+.text-animate h2::before{
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: -3px;
+  width: 0;
+  height: 70%;
+  border-right: 2px solid var(--main-color);
+  animation: moveCursorText 3s linear infinite;
+  animation-delay: 2s;
+}
+
+.hero-info p{
+  font-size: .9rem;
+  color: var(--font-color);
+  line-height: 1,5rem;
+}
+
+.bg-icon span{
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  background: var(--gradient-color-bg);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: animate 1s linear infinite;
+}
+
+.img-hero{
+  position: relative;
+  animation: floatImage 4s ease-in-out infinite;
+  animation-delay: 3s;
+  width: 100%;
+  max-width: 600px;
+  height: 500px;
+}
+
+.img-hero img{
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 10;
+}
+
+/* ============= info section css code ================ */
+.info{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.info .info-img{
+  position: relative;
+}
+
+.info .info-img .infoHero{
+  width: 40vw;
+  height: auto;
+}
+
+
+body{
+    margin: 0;
+    color: #161717;
+    height:auto;
+    min-height:100vh;
+}
+
+   .grid{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  gap: 20px;                 /* iets ruimer */
+  justify-items: center;     /* elke card gecentreerd in z’n kolom */
+  align-items: center;
+}
+
+.kader{
+  display: block;
+  align-items: center;      /* verticaal centreren */
+  justify-content: center;  /* horizontaal centreren */
+  text-align: center;
+  width: 100%;          /* vult de grid-kolom */
+  max-width: 260px;     /* (optioneel) limiet zodat ze niet mega worden */
+  padding: 35px;
+  background: var(--gradient-color-bg);
+  color: #000;
+  border: none; 
+  border-radius: 10px;
+  text-decoration: none;
+  transition: 0.2s;
+  font-size: 20px;
+  font-family: 'Ubuntu', sans-serif;
+  font-weight: 700;   /* zelfde stevige look als je titels */
+}
+
+.kader:hover {
+    background-color: #e0e0e0;
+    border-color: #999;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25); 
+}
+
+.vertical-buttons h1{
+  font-family: 'Ubuntu', sans-serif;
+  font-weight: 700;   /* zelfde stevige look als je titels */
+  align-items: center;      /* verticaal centreren */
+  justify-content: center;  /* horizontaal centreren */
+  text-align: center;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+
+  max-width: 1500px;     /* 👈 beperkt de tekstbreedte */
+  margin: 10px;       /* 👈 centreert de container */
+  padding: 0 5rem;      /* 👈 ruimte links & rechts */
+}
+
+/* Grote titel */
+h1 {
+  margin-bottom: 2rem;
+}
+
+/* Hoofdstukken (Vertrekborden, Perronschermen, ...) */
+h2 {
+  margin-top: 1rem;     /* 👈 ruimte boven hoofdstuk */
+  margin-bottom: 0rem;  /* 👈 ruimte onder titel */
+}
+
+/* Tekst */
+p {
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+
+/* ============= Contact section css code ================ */
+
+.contactSkill{
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.contact-info,.skills{
+  width: 100%;
+  background: #daeeff;
+  box-shadow: rgba(0,0,0,0.18)0px 2px 4px;
+  padding: 1rem;
+  border-radius: 10px;
+}
+
+.contact-info input,
+.contact-info form textarea{
+  width: 100%;
+}
+
+.contact-info form input,
+.contact-info form textarea{
+  /* width 100%; */
+  padding: .8rem;
+  border: 2px solid #e8e1e1;
+  margin: .5rem 0;
+  background: #ffffff;
+  border-radius: 5px;
+  outline: none;
+  transition: .3s;
+}
+
+.contact-info form .inpuy-box{
+  display: flex;
+  justify-content: space-between;
+}
+
+.input-box input{
+  width: 49%;
+}
+
+form input:focus, form textarea:focus{
+  filter: brightness(100%);
+  background: #ffffff;
+  border: 2px solid #f8caca;
+}
+
+form textarea{
+  resize: none;
+}
+
+form .btn{
+  padding: 15px 20px;
+  cursor: pointer;
+  border: none;
+}
+
+/*============== footer section css code =================*/
+footer{
+  text-align: center;
+  margin: 0 8%;
+  padding: 2rem 0; 
+  border-top: 2px solid #e8e1e1;
+}
+
+.slider {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.slide {
+  display: none;
+  max-width: 900px; /* mag je aanpassen */
+  height: auto;
+}
+
+.slide.active {
+  display: block;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
